@@ -1,7 +1,8 @@
 package net.emeraude.eliteenemies;
 
+import net.emeraude.eliteenemies.compat.Suggest;
+import net.emeraude.eliteenemies.compat.Args;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.emeraude.eliteenemies.compat.Compat;
 import net.emeraude.eliteenemies.core.Rarity;
@@ -32,15 +33,12 @@ public final class EliteCommands {
         // The Commands constructor runs more than once (startup validation, /reload).
         if (dispatcher.getRoot().getChild(EliteEnemies.MOD_ID) != null) return;
         dispatcher.register(Commands.literal(EliteEnemies.MOD_ID)
-            .requires(source -> Compat.hasPermission(source, OPERATOR))
+            .requires(Compat.requiresLevel(OPERATOR))
             .then(Commands.literal("settings").executes(EliteCommands::settings))
             .then(Commands.literal("reload").executes(EliteCommands::reload))
             .then(Commands.literal("spawn")
-                .then(Commands.argument("rarity", StringArgumentType.word())
-                    .suggests((ctx, builder) -> {
-                        Arrays.stream(Rarity.values()).map(Rarity::id).forEach(builder::suggest);
-                        return builder.buildFuture();
-                    })
+                .then(Commands.argument("rarity", Args.word())
+                    .suggests(Suggest.fromServer(server -> Arrays.stream(Rarity.values()).map(Rarity::id).toList()))
                     .executes(EliteCommands::spawn))));
     }
 
@@ -63,7 +61,7 @@ public final class EliteCommands {
     }
 
     private static int spawn(CommandContext<CommandSourceStack> ctx) {
-        Rarity rarity = Rarity.parse(StringArgumentType.getString(ctx, "rarity"));
+        Rarity rarity = Rarity.parse(Args.getString(ctx, "rarity"));
         ServerPlayer player = ctx.getSource().getPlayer();
         if (rarity == null || player == null) {
             ctx.getSource().sendSystemMessage(error("Usage, as a player: /eliteenemies spawn common|uncommon|rare|legendary"));

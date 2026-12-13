@@ -6,7 +6,7 @@ Every now and then a hostile mob spawns as an elite. It hits harder, takes more 
 a named piece of gear enchanted beyond vanilla limits, and drops it when it dies.
 Nothing to install on the client.
 
-Fabric and NeoForge, Minecraft 1.21.1, 26.2 and 26.3. No dependencies.
+Fabric and NeoForge, Minecraft 1.21.1, 26.2, 26.3 and 26.4. No dependencies.
 
 ## Four ranks
 

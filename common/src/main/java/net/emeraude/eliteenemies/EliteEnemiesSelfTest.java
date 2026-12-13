@@ -1,5 +1,6 @@
 package net.emeraude.eliteenemies;
 
+import net.emeraude.eliteenemies.compat.CommandTree;
 import com.mojang.authlib.GameProfile;
 import net.emeraude.eliteenemies.compat.Click;
 import net.emeraude.eliteenemies.compat.ClickRelayMenu;
@@ -63,7 +64,7 @@ public final class EliteEnemiesSelfTest {
         Config original = EliteEnemies.config();
         try {
             ServerLevel level = server.overworld();
-            check(failures, "commands", server.getCommands().getDispatcher().getRoot().getChild(EliteEnemies.MOD_ID) != null
+            check(failures, "commands", CommandTree.has(server, EliteEnemies.MOD_ID)
                 ? null : "/eliteenemies is not registered");
             check(failures, "loot resolves", lootResolves(level));
             check(failures, "natural spawn", naturalSpawn(level));
