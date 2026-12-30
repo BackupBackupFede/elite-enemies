@@ -1,5 +1,7 @@
 # Elite Enemies
 
+[Download the latest release](https://github.com/BackupBackupFede/elite-enemies/releases/latest) · [All projects](https://github.com/BackupBackupFede)
+
 **Rare mobs become elites: stronger, geared, announced — and they drop their gear.**
 
 Every now and then a hostile mob spawns as an elite. It hits harder, takes more to kill, carries
@@ -95,3 +97,7 @@ check on every loader and line.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+See also: [drained](https://github.com/BackupBackupFede/drained) · [clearness](https://github.com/BackupBackupFede/clearness) · [xp-tonic](https://github.com/BackupBackupFede/xp-tonic)
